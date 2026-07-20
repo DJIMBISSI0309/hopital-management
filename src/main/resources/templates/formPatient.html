@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="template.html">
+<head>
+    <meta charset="UTF-8">
+    <title>Form Patient</title>
+    <style>
+        /* General Styles */
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #f8f9fa;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: auto;
+            padding: 20px;
+        }
+
+        .form-label {
+            font-weight: bold;
+        }
+
+        .form-control {
+            border-radius: 25px;
+            margin-bottom: 15px;
+        }
+
+        .btn-primary {
+            border-radius: 25px;
+            width: 100%;
+            padding: 10px;
+        }
+
+        .btn-primary:hover {
+            background-color: #0056b3;
+        }
+
+        .form-check-label {
+            font-size: 1rem;
+        }
+
+        .form-check-input {
+            width: 20px;
+            height: 20px;
+        }
+
+        .text-danger {
+            font-size: 0.9rem;
+            color: #dc3545;
+        }
+
+        .card {
+            background-color: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+    </style>
+</head>
+<body>
+<div layout:fragment="content">
+    <div class="container mt-4">
+        <div class="card shadow">
+            <h3 class="card-header text-center">Add New Patient</h3>
+            <div class="card-body">
+                <form method="post" th:action="@{savePatient}" th:object="${patient}">
+                    <div class="mb-3 mt-3">
+                        <label for="nom" class="form-label">Nom:</label>
+                        <input type="text" class="form-control" id="nom" th:field="*{nom}" placeholder="Nom" name="nom">
+                        <!-- <span class="text-danger" th:errors="${patient.nom}"></span> -->
+                    </div>
+                    <div class="mb-3 mt-3">
+                        <label for="nom" class="form-label">Email:</label>
+                        <input type="text" class="form-control" id="email" th:field="*{email}" placeholder="email" name="email">
+                        <!-- <span class="text-danger" th:errors="${patient.email}"></span> -->
+                    </div>
+                    <div class="mb-3 mt-3">
+                        <label for="nom" class="form-label">Contact:</label>
+                        <input type="text" class="form-control" id="contact" th:field="*{contact}" placeholder="contact" name="contact">
+                        <!-- <span class="text-danger" th:errors="${patient.contact}"></span> -->
+                    </div>
+                    <div class="mb-3">
+                        <label for="dateNaissance" class="form-label">Date d'admission:</label>
+                        <input type="date" class="form-control" id="dateAdmission" name="dateAdmission" th:field="*{admission_date}">
+                    </div>
+                    <div class="mb-3">
+                        <label for="score" class="form-label">diagnostique:</label>
+                        <input type="text" class="form-control" id="diagnostique" placeholder="diagnostique" name="diagnostique" th:field="*{diagnostique}">
+                        <!-- <span class="text-danger" th:errors="${patient.diagnostique}"></span> -->
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary">Save</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>
